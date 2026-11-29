@@ -1,0 +1,13 @@
+   0  40000f93  addi x31, x0, 1024      # x31 = 0x400, the I/O base
+   4  000f8313  addi x6,  x31, 0        # x6 = write pointer; 1024(x6) = display word 0
+   8  00000093  addi x1,  x0, 0         # a = F(0)
+  12  00100113  addi x2,  x0, 1         # b = F(1)
+  16  01800293  addi x5,  x0, 24        # N = number of terms
+  20  40232023  loop:   sw   x2, 1024(x6)       # put the current term on screen
+  24  00430313  addi x6,  x6, 4         # move to the next display word
+  28  001101b3  add  x3,  x2, x1        # next = a + b
+  32  00010093  addi x1,  x2, 0         # a = b
+  36  00018113  addi x2,  x3, 0         # b = next
+  40  fff28293  addi x5,  x5, -1        # one fewer term left
+  44  fe0294e3  bne  x5, x0, loop       # repeat until the count hits 0
+  48  00100073  ebreak                  # done: CPU halts

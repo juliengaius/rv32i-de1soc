@@ -1,0 +1,22 @@
+ 256  40000f93  addi x31, x0, 1024      # x31 = 0x400, the I/O base
+ 260  000fa083  loop:   lw   x1, 0(x31)         # A        (0x400)
+ 264  004fa103  lw   x2, 4(x31)         # B        (0x404)
+ 268  008fa183  lw   x3, 8(x31)         # op_count (0x408)
+ 272  0031f193  andi x3, x3, 3          # op = op_count mod 4 (keep only the low 2 bits)
+ 276  00018e63  beq  x3, x0, do_add     # op 0?
+ 280  00100213  addi x4, x0, 1
+ 284  00418e63  beq  x3, x4, do_sub     # op 1?
+ 288  00200213  addi x4, x0, 2
+ 292  00418e63  beq  x3, x4, do_and     # op 2?
+ 296  0020e2b3  or   x5, x1, x2         # else: op 3
+ 300  0180006f  jal  x0, show
+ 304  002082b3  do_add: add  x5, x1, x2
+ 308  0100006f  jal  x0, show
+ 312  402082b3  do_sub: sub  x5, x1, x2
+ 316  0080006f  jal  x0, show
+ 320  0020f2b3  do_and: and  x5, x1, x2
+ 324  401fa023  show:   sw   x1, 1024(x31)      # word 0 = A       (0x800)
+ 328  402fa223  sw   x2, 1028(x31)      # word 1 = B       (0x804)
+ 332  403fa423  sw   x3, 1032(x31)      # word 2 = op      (0x808)
+ 336  405fa623  sw   x5, 1036(x31)      # word 3 = result  (0x80C)
+ 340  fb1ff06f  jal  x0, loop           # forever: no ebreak

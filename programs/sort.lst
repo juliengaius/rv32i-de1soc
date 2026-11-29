@@ -1,0 +1,38 @@
+ 512  40000f93  addi x31, x0, 1024      # x31 = 0x400, the I/O base
+ 516  02a00093  addi x1, x0, 42
+ 520  00102023  sw   x1, 0(x0)
+ 524  00700093  addi x1, x0, 7
+ 528  00102223  sw   x1, 4(x0)
+ 532  01300093  addi x1, x0, 19
+ 536  00102423  sw   x1, 8(x0)
+ 540  00300093  addi x1, x0, 3
+ 544  00102623  sw   x1, 12(x0)
+ 548  01900093  addi x1, x0, 25
+ 552  00102823  sw   x1, 16(x0)
+ 556  00b00093  addi x1, x0, 11
+ 560  00102a23  sw   x1, 20(x0)
+ 564  00000513  addi x10, x0, 0         # x10 = byte offset into the array
+ 568  01800593  addi x11, x0, 24        # stop after 6 words (6 * 4 bytes)
+ 572  00052083  show1:  lw   x1, 0(x10)         # array[i]
+ 576  00af8633  add  x12, x31, x10      # x12 = 0x400 + offset
+ 580  40162023  sw   x1, 1024(x12)      # -> 0x800 + offset
+ 584  00450513  addi x10, x10, 4
+ 588  feb518e3  bne  x10, x11, show1
+ 592  01400a13  addi x20, x0, 20        # end = offset where this pass stops (shrinks by 4 each pass)
+ 596  00000a93  outer:  addi x21, x0, 0         # j = start of the array
+ 600  000aa083  inner:  lw   x1, 0(x21)         # x1 = array[j]
+ 604  004aa103  lw   x2, 4(x21)         # x2 = array[j+1]
+ 608  00115663  bge  x2, x1, noswap     # already in order? skip the swap
+ 612  002aa023  sw   x2, 0(x21)         # swap: smaller one goes first
+ 616  001aa223  sw   x1, 4(x21)
+ 620  004a8a93  noswap: addi x21, x21, 4        # next pair
+ 624  ff4a94e3  bne  x21, x20, inner    # until j reaches end
+ 628  ffca0a13  addi x20, x20, -4       # the last element is now in place: stop one earlier
+ 632  fc0a1ee3  bne  x20, x0, outer     # until no pairs are left
+ 636  00000513  addi x10, x0, 0
+ 640  00052083  show2:  lw   x1, 0(x10)
+ 644  00af8633  add  x12, x31, x10
+ 648  40162c23  sw   x1, 1048(x12)      # word 6 = 0x800 + 24
+ 652  00450513  addi x10, x10, 4
+ 656  feb518e3  bne  x10, x11, show2
+ 660  00100073  ebreak
