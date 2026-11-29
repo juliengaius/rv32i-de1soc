@@ -22,27 +22,26 @@
  596  40162c23  sw   x1, 1048(x12)      # -> 0x818 + offset  (progress)
  600  00450513  addi x10, x10, 4
  604  feb516e3  bne  x10, x11, show1
- 608  050007ef  jal  x15, pause         # hold the starting picture
- 612  01400a13  addi x20, x0, 20        # end = offset where this pass stops (shrinks by 4 each pass)
- 616  00000a93  outer:  addi x21, x0, 0         # j = start of the array
- 620  000aa083  inner:  lw   x1, 0(x21)         # x1 = array[j]
- 624  004aa103  lw   x2, 4(x21)         # x2 = array[j+1]
- 628  00115663  bge  x2, x1, noswap     # already in order? skip the swap
- 632  002aa023  sw   x2, 0(x21)         # swap: smaller one goes first
- 636  001aa223  sw   x1, 4(x21)
- 640  004a8a93  noswap: addi x21, x21, 4        # next pair
- 644  ff4a94e3  bne  x21, x20, inner    # until j reaches end
- 648  00000513  addi x10, x0, 0
- 652  00052083  show2:  lw   x1, 0(x10)
- 656  00af8633  add  x12, x31, x10
- 660  40162c23  sw   x1, 1048(x12)      # progress row, words 6-11
- 664  00450513  addi x10, x10, 4
- 668  feb518e3  bne  x10, x11, show2
- 672  010007ef  jal  x15, pause
- 676  ffca0a13  addi x20, x20, -4       # the last element is now in place: stop one earlier
- 680  fc0a10e3  bne  x20, x0, outer     # until no pairs are left
- 684  00100073  ebreak
- 688  00068813  pause:  addi x16, x13, 0
- 692  fff80813  wait:   addi x16, x16, -1
- 696  fe081ee3  bne  x16, x0, wait
- 700  00078067  jalr x0, 0(x15)
+ 608  01400a13  addi x20, x0, 20        # end = offset where this pass stops (shrinks by 4 each pass)
+ 612  00000a93  outer:  addi x21, x0, 0         # j = start of the array
+ 616  000aa083  inner:  lw   x1, 0(x21)         # x1 = array[j]
+ 620  004aa103  lw   x2, 4(x21)         # x2 = array[j+1]
+ 624  00115663  bge  x2, x1, noswap     # already in order? skip the swap
+ 628  002aa023  sw   x2, 0(x21)         # swap: smaller one goes first
+ 632  001aa223  sw   x1, 4(x21)
+ 636  004a8a93  noswap: addi x21, x21, 4        # next pair
+ 640  ff4a94e3  bne  x21, x20, inner    # until j reaches end
+ 644  00000513  addi x10, x0, 0
+ 648  00052083  show2:  lw   x1, 0(x10)
+ 652  00af8633  add  x12, x31, x10
+ 656  40162c23  sw   x1, 1048(x12)      # progress row, words 6-11
+ 660  00450513  addi x10, x10, 4
+ 664  feb518e3  bne  x10, x11, show2
+ 668  010007ef  jal  x15, pause
+ 672  ffca0a13  addi x20, x20, -4       # the last element is now in place: stop one earlier
+ 676  fc0a10e3  bne  x20, x0, outer     # until no pairs are left
+ 680  00100073  ebreak
+ 684  00068813  pause:  addi x16, x13, 0
+ 688  fff80813  wait:   addi x16, x16, -1
+ 692  fe081ee3  bne  x16, x0, wait
+ 696  00078067  jalr x0, 0(x15)

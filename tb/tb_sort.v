@@ -77,7 +77,7 @@ module tb_sort;
 
 		$display("Halted at PC = %0d after %0d cycles (%0d display writes)", pc, cycles, disp_writes);
 		if (!halted) begin $display("FAIL never halted"); errors = errors + 1; end
-		if (pc !== 32'd684) begin $display("FAIL PC = %0d, expected 684 (ebreak)", pc); errors = errors + 1; end
+		if (pc !== 32'd680) begin $display("FAIL PC = %0d, expected 680 (ebreak)", pc); errors = errors + 1; end
 		if (disp_writes !== 42) begin $display("FAIL %0d display writes, expected 42 (12 at the start + 6 per pass)", disp_writes); errors = errors + 1; end
 		if (nsnap !== 6) begin $display("FAIL %0d progress pictures, expected 6", nsnap); errors = errors + 1; end
 		for (k = 0; k < 6 && k < nsnap; k = k + 1)

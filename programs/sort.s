@@ -1,5 +1,6 @@
 # sort.s: bubble sort 6 numbers. Display words 0-5 = before, 6-11 = the array as it is sorted.
-# Words 6-11 are refreshed after every pass, with a pause, so the sort can be watched at full speed (SW6).
+# Words 6-11 start as a copy of the array and are refreshed after every pass, with a pause, so the
+# sort can be watched at full speed (SW6). In slow run, stop before the first pause: it is millions of steps.
         addi x31, x0, 1024      # x31 = 0x400, the I/O base
         addi x14, x0, 22        # pause length = 2^22 loop passes (about 0.75 s at 50 MHz)
         addi x13, x0, 1
@@ -26,7 +27,6 @@ show1:  lw   x1, 0(x10)         # array[i]
         sw   x1, 1048(x12)      # -> 0x818 + offset  (progress)
         addi x10, x10, 4
         bne  x10, x11, show1
-        jal  x15, pause         # hold the starting picture
 # --- bubble sort ---
         addi x20, x0, 20        # end = offset where this pass stops (shrinks by 4 each pass)
 outer:  addi x21, x0, 0         # j = start of the array
