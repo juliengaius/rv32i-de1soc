@@ -1,9 +1,10 @@
-module decoder(instr, rs1, rs2, rd, funct3, alu_op, is_lui, is_auipc, is_jal, is_jalr, is_branch, is_load, is_store, is_alu_imm, is_alu_reg);
+module decoder(instr, rs1, rs2, rd, funct3, alu_op, is_lui, is_auipc, is_jal, is_jalr, is_branch, is_load, is_store, is_alu_imm, is_alu_reg, is_ebreak);
 	input [31:0] instr;
 	output [4:0] rs1, rs2, rd;
 	output [2:0] funct3;
 	output reg [3:0] alu_op;
-	output is_lui, is_auipc, is_jal, is_jalr, is_branch, is_load, is_store, is_alu_imm, is_alu_reg;
+	output is_lui, is_auipc, is_jal, is_jalr, is_branch, is_load, is_store, is_alu_imm, is_alu_reg, is_ebreak;
+	assign is_ebreak = (instr == 32'h00100073);
 
 	wire [6:0] opcode;
 	assign opcode = instr[6:0];
