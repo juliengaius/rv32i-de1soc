@@ -172,7 +172,14 @@ Julien Gaius: CPU core (datapath, control, decoder, ALU, register file, branchin
 
 - [The RISC-V Instruction Set Manual, Volume I: Unprivileged ISA](https://riscv.org/technical/specifications/)
 - [RARS: RISC-V Assembler and Runtime Simulator](https://github.com/TheThirdOne/rars)
-- Hitachi HD44780 datasheet (character font table)
+
+### Display tool references
+
+The Python scripts in `tools/` only produce display data; each follows a documented format or design:
+
+- **`gen_screens.py` (screen layout):** modelled on IBM VGA text mode, where each screen cell is a character code plus an attribute byte holding a 4-bit foreground and a background colour, and the hardware looks up the font as it draws. See [VGA Text Mode (OSDev Wiki)](https://wiki.osdev.org/VGA_Text_Mode) and [FreeVGA: VGA Text Mode Operation](https://web.stanford.edu/class/cs140/projects/pintos/specs/freevga/vga/vgatext.htm). Our cell word extends that attribute with a 4-bit `kind` field so a cell can show a live CPU value instead of a fixed character.
+- **`font8.py` (font):** 5×7 glyphs in the style of the character generator ROM table in the [Hitachi HD44780U datasheet](https://www.ele.uri.edu/courses/bme360/HD44780.pdf).
+- **`gen_data.py` (listing and background):** reads the RARS "Text/Data Segment Window" dump; writes `$readmemh` hex files (IEEE 1364 Verilog) and the VGA adapter's background as an Intel [Memory Initialization File (.mif)](https://resources.altera.com/quartushelp/18.0/reference/glossary/def_mif.htm).
 
 ### Program references
 
