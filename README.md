@@ -173,3 +173,11 @@ Julien Gaius: CPU core (datapath, control, decoder, ALU, register file, branchin
 - [The RISC-V Instruction Set Manual, Volume I: Unprivileged ISA](https://riscv.org/technical/specifications/)
 - [RARS: RISC-V Assembler and Runtime Simulator](https://github.com/TheThirdOne/rars)
 - Hitachi HD44780 datasheet (character font table)
+
+### Program references
+
+The three programs were written for this project from standard patterns:
+
+- **Fibonacci:** the iterative Fibonacci loop, as in [UC Berkeley CS61C Lab 3: RISC-V Assembly](https://inst.eecs.berkeley.edu/~cs61c/fa22/labs/lab03/). Ours stores each term to display RAM instead of printing it.
+- **ALU explorer:** an original program. The operation select compiles a `switch` as a chain of `beq` tests, one of the two standard methods (the other is a jump address table) in Patterson & Hennessy, *Computer Organization and Design, RISC-V Edition*, §2.7.
+- **Bubble sort:** Patterson & Hennessy, *Computer Organization and Design, RISC-V Edition*, §2.13 "A C Sort Example to Put It All Together". Ours uses 32-bit `lw`/`sw`, swaps inline, shortens each pass, and keeps the book's `jal`/`jalr x0, 0(rd)` call and return for the pause routine.
