@@ -13,6 +13,7 @@ for t in cpu branch fib_loop alu_explorer sort; do
   iverilog -o build/$t.vvp $CORE tb/tb_$t.v
   printf '%-13s ' "$t"; vvp -n build/$t.vvp | grep -E "Done|FAIL"
 done
-# whole board top level (imem loads fib.hex relative to quartus/, like Quartus does)
-iverilog -o build/riscv_top.vvp $CORE rtl/imem.v rtl/dmem.v rtl/step_ctrl.v rtl/hex7seg.v rtl/riscv_top.v tb/tb_riscv_top.v
-printf '%-13s ' "riscv_top"; (cd quartus && vvp -n ../build/riscv_top.vvp | grep -E "Done|FAIL")
+# whole system with the display (imem, font, listing and screen files live in quartus/, like Quartus uses them)
+SYS="rtl/imem.v rtl/dmem.v rtl/hex7seg.v rtl/step_ctrl.v rtl/key_pulse.v rtl/op_counter.v rtl/view_toggle.v rtl/mmio.v rtl/disp_ram.v rtl/font_rom.v rtl/listing_rom.v rtl/display_ctrl.v rtl/riscv_system.v"
+iverilog -o build/display.vvp $CORE $SYS tb/tb_display.v
+printf '%-13s ' "display"; (cd quartus && vvp -n ../build/display.vvp | grep -E "Done|FAIL")

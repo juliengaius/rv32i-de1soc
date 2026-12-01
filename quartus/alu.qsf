@@ -309,17 +309,32 @@ set_location_assignment PIN_D11 -to VGA_VS
 set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
 set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
-set_global_assignment -name VERILOG_FILE ../rtl/step_ctrl.v
-set_global_assignment -name VERILOG_FILE ../rtl/imem.v
-set_global_assignment -name VERILOG_FILE ../rtl/dmem.v
 set_global_assignment -name VERILOG_FILE ../rtl/alu.v
 set_global_assignment -name VERILOG_FILE ../rtl/regfile.v
 set_global_assignment -name VERILOG_FILE ../rtl/immgen.v
 set_global_assignment -name VERILOG_FILE ../rtl/decoder.v
-set_global_assignment -name VERILOG_FILE ../rtl/hex7seg.v
+set_global_assignment -name VERILOG_FILE ../rtl/branch_cmp.v
 set_global_assignment -name VERILOG_FILE ../rtl/control.v
 set_global_assignment -name VERILOG_FILE ../rtl/datapath.v
 set_global_assignment -name VERILOG_FILE ../rtl/cpu.v
+set_global_assignment -name VERILOG_FILE ../rtl/imem.v
+set_global_assignment -name VERILOG_FILE ../rtl/dmem.v
+set_global_assignment -name VERILOG_FILE ../rtl/hex7seg.v
+set_global_assignment -name VERILOG_FILE ../rtl/step_ctrl.v
+set_global_assignment -name VERILOG_FILE ../rtl/key_pulse.v
+set_global_assignment -name VERILOG_FILE ../rtl/op_counter.v
+set_global_assignment -name VERILOG_FILE ../rtl/view_toggle.v
+set_global_assignment -name VERILOG_FILE ../rtl/mmio.v
+set_global_assignment -name VERILOG_FILE ../rtl/disp_ram.v
+set_global_assignment -name VERILOG_FILE ../rtl/font_rom.v
+set_global_assignment -name VERILOG_FILE ../rtl/listing_rom.v
+set_global_assignment -name VERILOG_FILE ../rtl/display_ctrl.v
+set_global_assignment -name VERILOG_FILE ../rtl/riscv_system.v
 set_global_assignment -name VERILOG_FILE ../rtl/riscv_top.v
+set_global_assignment -name VERILOG_FILE ../rtl/vga_adapter/vga_adapter.v
+set_global_assignment -name VERILOG_FILE ../rtl/vga_adapter/vga_address_translator.v
+set_global_assignment -name VERILOG_FILE ../rtl/vga_adapter/vga_controller.v
+set_global_assignment -name VERILOG_FILE ../rtl/vga_adapter/vga_pll.v
+set_global_assignment -name SDC_FILE riscv.sdc
+
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
-set_global_assignment -name VERILOG_FILE ../rtl/branch_cmp.v

@@ -53,7 +53,7 @@ module tb_alu_explorer;
 		begin
 			sw_a = a; sw_b = b; op_count = count;
 			repeat (400) @(posedge clk);       // one pass is about 100 cycles
-			if (disp[0] !== a || disp[1] !== b || disp[2] !== (count & 3) || disp[3] !== expected) begin
+			if (disp[0] !== a || disp[1] !== b || disp[2] !== (count & 7) || disp[3] !== expected) begin
 				$display("FAIL %0s A=%0d B=%0d count=%0d: screen shows %0d %0d %0d %0d, expected result %0d",
 					name, a, b, count, disp[0], disp[1], disp[2], $signed(disp[3]), $signed(expected));
 				errors = errors + 1;
@@ -74,15 +74,22 @@ module tb_alu_explorer;
 		reset_pc = 32'h100;
 		reset = 1; @(posedge clk); @(posedge clk); #1 reset = 0;
 
-		try(5, 3, 0, 8,  "add ");
-		try(5, 3, 1, 2,  "sub ");
-		try(5, 3, 2, 1,  "and ");
-		try(5, 3, 3, 7,  "or  ");
-		try(5, 3, 4, 8,  "wrap");   // op_count 4 wraps back to add
-		try(2, 6, 5, -4, "neg ");   // 2 - 6 = -4: negative result
-		try(7, 7, 6, 7,  "and ");
-		try(0, 0, 7, 0,  "zero");
-		try(7, 1, 0, 8,  "add ");   // switches changed with no reset: screen follows
+		try(5, 3, 0, 8,   "add ");
+		try(5, 3, 1, 2,   "sub ");
+		try(2, 6, 1, -4,  "neg ");   // 2 - 6 = -4: negative result
+		try(5, 3, 2, 1,   "and ");
+		try(5, 3, 3, 7,   "or  ");
+		try(5, 3, 4, 6,   "xor ");   // 101 ^ 011 = 110
+		try(5, 5, 4, 0,   "xorA");   // A xor A = 0
+		try(1, 7, 5, 128, "sll ");   // 1 << 7
+		try(5, 3, 5, 40,  "sll ");   // 5 << 3
+		try(7, 1, 6, 3,   "srl ");   // 7 >> 1
+		try(7, 3, 6, 0,   "srl ");   // 7 >> 3
+		try(2, 6, 7, 1,   "slt ");   // 2 < 6 -> 1
+		try(6, 2, 7, 0,   "slt ");   // 6 < 2 -> 0
+		try(4, 4, 7, 0,   "slt ");   // equal -> 0
+		try(5, 3, 8, 8,   "wrap");   // op_count 8 wraps back to add
+		try(1, 7, 13, 128,"sll ");   // op_count 13 -> op 5 (13 mod 8), switches changed with no reset
 
 		// time one full pass (between two visits to the top of the loop)
 		@(posedge clk); while (pc !== 32'h104) @(posedge clk);

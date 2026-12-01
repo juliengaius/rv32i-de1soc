@@ -1,0 +1,40 @@
+Address     Code        Basic                        Line Source
+
+0x00000000  0x40000f93  addi x31,x0,0x00000400       3            addi x31, x0, 1024      # x31 = 0x400, the I/O base
+0x00000004  0x000fa083  lw x1,0(x31)                 4    loop:   lw   x1, 0(x31)         # A        (0x400)
+0x00000008  0x004fa103  lw x2,4(x31)                 5            lw   x2, 4(x31)         # B        (0x404)
+0x0000000c  0x008fa183  lw x3,8(x31)                 6            lw   x3, 8(x31)         # op_count (0x408)
+0x00000010  0x0071f193  andi x3,x3,7                 7            andi x3, x3, 7          # op = op_count mod 8 (keep only the low 3 bits)
+0x00000014  0x02018e63  beq x3,x0,0x0000003c         8            beq  x3, x0, do_add     # op 0?
+0x00000018  0x00100213  addi x4,x0,1                 9            addi x4, x0, 1
+0x0000001c  0x02418e63  beq x3,x4,0x0000003c         10           beq  x3, x4, do_sub     # op 1?
+0x00000020  0x00200213  addi x4,x0,2                 11           addi x4, x0, 2
+0x00000024  0x02418e63  beq x3,x4,0x0000003c         12           beq  x3, x4, do_and     # op 2?
+0x00000028  0x00300213  addi x4,x0,3                 13           addi x4, x0, 3
+0x0000002c  0x02418e63  beq x3,x4,0x0000003c         14           beq  x3, x4, do_or      # op 3?
+0x00000030  0x00400213  addi x4,x0,4                 15           addi x4, x0, 4
+0x00000034  0x02418e63  beq x3,x4,0x0000003c         16           beq  x3, x4, do_xor     # op 4?
+0x00000038  0x00500213  addi x4,x0,5                 17           addi x4, x0, 5
+0x0000003c  0x02418e63  beq x3,x4,0x0000003c         18           beq  x3, x4, do_sll     # op 5?
+0x00000040  0x00600213  addi x4,x0,6                 19           addi x4, x0, 6
+0x00000044  0x02418e63  beq x3,x4,0x0000003c         20           beq  x3, x4, do_srl     # op 6?
+0x00000048  0x0020a2b3  slt x5,x1,x2                 21           slt  x5, x1, x2         # else: op 7, set if A < B (signed)
+0x0000004c  0x0380006f  jal x0,0x00000038            22           jal  x0, show
+0x00000050  0x002082b3  add x5,x1,x2                 23   do_add: add  x5, x1, x2
+0x00000054  0x0300006f  jal x0,0x00000030            24           jal  x0, show
+0x00000058  0x402082b3  sub x5,x1,x2                 25   do_sub: sub  x5, x1, x2
+0x0000005c  0x0280006f  jal x0,0x00000028            26           jal  x0, show
+0x00000060  0x0020f2b3  and x5,x1,x2                 27   do_and: and  x5, x1, x2
+0x00000064  0x0200006f  jal x0,0x00000020            28           jal  x0, show
+0x00000068  0x0020e2b3  or x5,x1,x2                  29   do_or:  or   x5, x1, x2
+0x0000006c  0x0180006f  jal x0,0x00000018            30           jal  x0, show
+0x00000070  0x0020c2b3  xor x5,x1,x2                 31   do_xor: xor  x5, x1, x2
+0x00000074  0x0100006f  jal x0,0x00000010            32           jal  x0, show
+0x00000078  0x002092b3  sll x5,x1,x2                 33   do_sll: sll  x5, x1, x2         # A shifted left by B
+0x0000007c  0x0080006f  jal x0,0x00000008            34           jal  x0, show
+0x00000080  0x0020d2b3  srl x5,x1,x2                 35   do_srl: srl  x5, x1, x2         # A shifted right by B (zeros in)
+0x00000084  0x401fa023  sw x1,0x00000400(x31)        36   show:   sw   x1, 1024(x31)      # word 0 = A       (0x800)
+0x00000088  0x402fa223  sw x2,0x00000404(x31)        37           sw   x2, 1028(x31)      # word 1 = B       (0x804)
+0x0000008c  0x403fa423  sw x3,0x00000408(x31)        38           sw   x3, 1032(x31)      # word 2 = op      (0x808)
+0x00000090  0x405fa623  sw x5,0x0000040c(x31)        39           sw   x5, 1036(x31)      # word 3 = result  (0x80C)
+0x00000094  0xf71ff06f  jal x0,0xffffff70            40           jal  x0, loop           # forever: no ebreak

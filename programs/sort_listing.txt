@@ -1,0 +1,49 @@
+Address     Code        Basic                        Line Source
+
+0x00000000  0x40000f93  addi x31,x0,0x00000400       4            addi x31, x0, 1024      # x31 = 0x400, the I/O base
+0x00000004  0x01600713  addi x14,x0,22               5            addi x14, x0, 22        # pause length = 2^22 loop passes (about 0.75 s at 50 MHz)
+0x00000008  0x00100693  addi x13,x0,1                6            addi x13, x0, 1
+0x0000000c  0x00e696b3  sll x13,x13,x14              7            sll  x13, x13, x14      # x13 = pause count
+0x00000010  0x02a00093  addi x1,x0,0x0000002a        9            addi x1, x0, 42
+0x00000014  0x00102023  sw x1,0(x0)                  10           sw   x1, 0(x0)
+0x00000018  0x00700093  addi x1,x0,7                 11           addi x1, x0, 7
+0x0000001c  0x00102223  sw x1,4(x0)                  12           sw   x1, 4(x0)
+0x00000020  0x01300093  addi x1,x0,19                13           addi x1, x0, 19
+0x00000024  0x00102423  sw x1,8(x0)                  14           sw   x1, 8(x0)
+0x00000028  0x00300093  addi x1,x0,3                 15           addi x1, x0, 3
+0x0000002c  0x00102623  sw x1,12(x0)                 16           sw   x1, 12(x0)
+0x00000030  0x01900093  addi x1,x0,25                17           addi x1, x0, 25
+0x00000034  0x00102823  sw x1,16(x0)                 18           sw   x1, 16(x0)
+0x00000038  0x00b00093  addi x1,x0,11                19           addi x1, x0, 11
+0x0000003c  0x00102a23  sw x1,20(x0)                 20           sw   x1, 20(x0)
+0x00000040  0x01800593  addi x11,x0,24               21           addi x11, x0, 24        # 6 words * 4 bytes, used by the display loops
+0x00000044  0x00000513  addi x10,x0,0                23           addi x10, x0, 0         # x10 = byte offset into the array
+0x00000048  0x00052083  lw x1,0(x10)                 24   show1:  lw   x1, 0(x10)         # array[i]
+0x0000004c  0x00af8633  add x12,x31,x10              25           add  x12, x31, x10      # x12 = 0x400 + offset
+0x00000050  0x40162023  sw x1,0x00000400(x12)        26           sw   x1, 1024(x12)      # -> 0x800 + offset  (before)
+0x00000054  0x40162c23  sw x1,0x00000418(x12)        27           sw   x1, 1048(x12)      # -> 0x818 + offset  (progress)
+0x00000058  0x00450513  addi x10,x10,4               28           addi x10, x10, 4
+0x0000005c  0xfeb516e3  bne x10,x11,0xffffffec       29           bne  x10, x11, show1
+0x00000060  0x01400a13  addi x20,x0,20               31           addi x20, x0, 20        # end = offset where this pass stops (shrinks by 4 each pass)
+0x00000064  0x00000a93  addi x21,x0,0                32   outer:  addi x21, x0, 0         # j = start of the array
+0x00000068  0x000aa083  lw x1,0(x21)                 33   inner:  lw   x1, 0(x21)         # x1 = array[j]
+0x0000006c  0x004aa103  lw x2,4(x21)                 34           lw   x2, 4(x21)         # x2 = array[j+1]
+0x00000070  0x00115663  bge x2,x1,0x0000000c         35           bge  x2, x1, noswap     # already in order? skip the swap
+0x00000074  0x002aa023  sw x2,0(x21)                 36           sw   x2, 0(x21)         # swap: smaller one goes first
+0x00000078  0x001aa223  sw x1,4(x21)                 37           sw   x1, 4(x21)
+0x0000007c  0x004a8a93  addi x21,x21,4               38   noswap: addi x21, x21, 4        # next pair
+0x00000080  0xff4a94e3  bne x21,x20,0xffffffe8       39           bne  x21, x20, inner    # until j reaches end
+0x00000084  0x00000513  addi x10,x0,0                41           addi x10, x0, 0
+0x00000088  0x00052083  lw x1,0(x10)                 42   show2:  lw   x1, 0(x10)
+0x0000008c  0x00af8633  add x12,x31,x10              43           add  x12, x31, x10
+0x00000090  0x40162c23  sw x1,0x00000418(x12)        44           sw   x1, 1048(x12)      # progress row, words 6-11
+0x00000094  0x00450513  addi x10,x10,4               45           addi x10, x10, 4
+0x00000098  0xfeb518e3  bne x10,x11,0xfffffff0       46           bne  x10, x11, show2
+0x0000009c  0x010007ef  jal x15,0x00000010           47           jal  x15, pause
+0x000000a0  0xffca0a13  addi x20,x20,0xfffffffc      48           addi x20, x20, -4       # the last element is now in place: stop one earlier
+0x000000a4  0xfc0a10e3  bne x20,x0,0xffffffc0        49           bne  x20, x0, outer     # until no pairs are left
+0x000000a8  0x00100073  ebreak                       50           ebreak
+0x000000ac  0x00068813  addi x16,x13,0               52   pause:  addi x16, x13, 0
+0x000000b0  0xfff80813  addi x16,x16,0xffffffff      53   wait:   addi x16, x16, -1
+0x000000b4  0xfe081ee3  bne x16,x0,0xfffffffc        54           bne  x16, x0, wait
+0x000000b8  0x00078067  jalr x0,x15,0                55           jalr x0, 0(x15)

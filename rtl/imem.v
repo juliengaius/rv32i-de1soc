@@ -1,15 +1,22 @@
 module imem(clk, addr, rdata);
-    input clk;
-    input [31:0] addr;                  // byte address from the CPU (its pc)
-    output reg [31:0] rdata;
+	parameter FIB_FILE  = "fib_loop.hex";
+	parameter ALU_FILE  = "alu_explorer.hex";
+	parameter SORT_FILE = "sort.hex";
+	input clk;
+	input [31:0] addr;
+	output reg [31:0] rdata;
 
+	reg [31:0] rom [0:255];
 
-    reg [31:0] rom [0:255];             // 256 words
+	integer i;
+	initial begin
+		for (i = 0; i < 256; i = i + 1)
+			rom[i] = 32'h00000013;           
+		$readmemh(FIB_FILE,  rom, 0);        
+		$readmemh(ALU_FILE,  rom, 64);       
+		$readmemh(SORT_FILE, rom, 128);      
+	end
 
-
-    initial $readmemh("fib.hex", rom);      // program file, in the Quartus project folder
-
-
-    always @(posedge clk)
-        rdata <= rom[addr[9:2]];            
+	always @(posedge clk)
+		rdata <= rom[addr[9:2]];
 endmodule
