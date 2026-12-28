@@ -55,7 +55,7 @@ Each testbench drives inputs, compares outputs with expected values and prints a
 ## Credits
 
 - **CPU core and assembly programs:** Julien Gaius. The core is the ALU, register file, immediate generator, decoder, branch comparator, control FSM and datapath.
-- **Board platform, display and testbenches:** Julien Gaius. The VGA adapter is provided by the course.
+- **VGA adapter:** provided by the course.
 - **Project partner:** Jason Cheng.
 
 ## Next steps
