@@ -4,6 +4,10 @@ A 32-bit RISC-V processor in Verilog, running on an Intel Cyclone V FPGA (Terasi
 
 ![The CPU view on the monitor: FSM state, datapath registers, all 32 registers and the program listing](images/cpu-view.jpg)
 
+![Demo: Fibonacci in slow mode, then the bubble sort finishing](images/demo.gif)
+
+*Fibonacci in slow mode, then the last passes of the bubble sort.*
+
 ECE241 (Digital Systems) final project, University of Toronto, Fall 2026.
 
 **[Presentation slides (PDF)](slides/rv32i-presentation.pdf)**
